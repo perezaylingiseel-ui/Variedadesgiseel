@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VariedadesGISEEL - Moda y Estilo</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #16ffe8, #c578cb);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ---------------------- HEADER ------------------------ */
+
+    header {
+      color: white;
+      padding: 20px 10px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    header h1 {
+      font-size: 55px;
+      text-shadow: 2px 2px 8px rgba(9,9,9,0.7);
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    .logo-titulo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      width: 100px;
+      border-radius: 10px;
+    }
+
+    /* ---------------------- BOTONES CATEGORÍAS ------------------------ */
+
+    .botones-categorias {
+      text-align: center;
+      margin: 25px 0 10px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .categoria-btn {
+      padding: 20px 30px;
+      margin: 8px;
+      background-color: #dfa2ea;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .categoria-btn:hover,
+    .categoria-btn.activo {
+      background-color: white;
+      color: black;
+      border: 2px solid #302007;
+    }
+
+    /* ---------------------- PRODUCTOS ------------------------ */
+
+    .productos {
+      display: none;
+      flex-wrap: wrap;
+      padding: 20px;
+      gap: 20px;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .producto {
+      width: 280px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      background-color: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: 0.2s;
+    }
+
+    .producto:hover {
+      transform: scale(1.05);
+    }
+
+    .producto img {
+      width: 100%;
+      height: 260px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .producto h2 {
+      font-size: 17px;
+      margin: 10px 0;
+      color: #302007;
+    }
+
+    .producto p {
+      font-weight: bold;
+      color: #333;
+      margin: 6px 0;
+    }
+
+    /* ---------------------- BOTONES DE CONTACTO ------------------------ */
+
+    .boton-contacto,
+    .boton-instagram {
+      display: block;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .boton-contacto { background-color: #0ebe08; }
+    .boton-contacto:hover { background-color: #1ebe5d; }
+
+    .boton-instagram { background-color: #e922ad; }
+    .boton-instagram:hover { background-color: #c22b5c; }
+
+    /* ---------------------- IMAGEN MODELO ------------------------ */
+.modelo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 350px;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  z-index: -1;
+  pointer-events: none;
+}
+
+
+    .modelo-derecha {
+      right: 0;
+    }
+
+    /* ---------------------- FOOTER ------------------------ */
+
+    footer {
+      text-align: center;
+      color: white;
+      padding: 20px;
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+      font-size: 18px;
+    }
+
+    /* ---------------------- RESPONSIVE ------------------------ */
+
+    @media (max-width: 1024px) {
+      .modelo { display: none; }
+      header h1 { font-size: 45px; }
+    }
+
+    @media (max-width: 768px) {
+      .categoria-btn {
+        width: 90%;
+        padding: 18px;
+        font-size: 16px;
+      }
+      .producto {
+        width: 90%;
+      }
+      header h1 { font-size: 35px; }
+      .logo { width: 70px; }
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 30px; }
+      .modelo { display: none; }
+      .producto img { height: 220px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <img src="mo1.png" class="modelo modelo-derecha" alt="Modelo">
+
+  <header>
+    <div class="logo-titulo">
+      <img src="giseel.png" alt="Logo" class="logo">
+      <h1>VariedadesGiseel</h1>
+    </div>
+  </header>
+
+  <div class="botones-categorias">
+    <button class="categoria-btn" onclick="mostrarProductos('zapato', event)">👡 Zapatos</button>
+    <button class="categoria-btn" onclick="mostrarProductos('mujer', event)">💃 Prendas de dama</button>
+  </div>
+
+  <main>
+    <section id="productos-container" class="productos"></section>
+  </main>
+
+  <footer>© VariedadesGISEEL — Moda con estilo 💖</footer>
+
+  <script>
+    const numeroWhatsApp = "50241869075";
+    const usuarioInstagram = "variedades_giseel502";
+      // Producto Zapatos(ejemplo)
+    const productosZapato= [
+       { nombre: "Bota, dama/Negro, Cafe Tallas/35 a 39", precio:195, imagen: "img/z2.jpg" },
+      { nombre: "Bota, niña/Negro, Crema, Rosado Tallas/ 31 a 33", precio:150 , imagen: "img/z3.jpg" },
+      { nombre: "Tenis bajo/Rosado, Negro, Cafe Tallas/35 a 38 ", precio: 150, imagen: "img/z4.jpg" },
+            { nombre: "Tenisa alto/Rosado, Negro, Cafe Tallas/35 a 40", precio:175, imagen: "img/z5.jpg" },
+      { nombre: "Zapato sueco/ Negro, Blanco  Tallas/36 a 40", precio: 125, imagen: "img/z6.jpg" },
+      { nombre: "Sandalia alta/Negro, Cafe, Besh Tallas/35 a 40", precio:125 , imagen: "img/z7.jpg" },
+      { nombre: "Zapato casual/Cafe, Negro Talla/35 a 40", precio: 80, imagen: "img/z8.jpg" },
+    
+   
+
+
+    
+
+    ];
+
+    // Productos Mujer (ejemplo)
+    const productosMujer = [
+      { nombre: "Pantalon azul,brillante", precio:110 , imagen: "img/p1.jpg" },
+      { nombre: "Krembo pachuco", precio:175 , imagen: "img/p2.jpg" },
+      { nombre: "Pantalon azul,corazon", precio:100 , imagen: "img/p3.jpg" },
+            { nombre: "Krembo cinturon,negro", precio:190 , imagen: "img/p4.jpg" },
+      { nombre: "Pantalon campana", precio:125 , imagen: "img/p5.jpg" },
+
+
+          { nombre: "Body/Negro, Corinto, Gris, Celeste, Crema", precio:35 , imagen: "img/B1.jpg" },
+      { nombre: "Blusa navideña/Verde, Gris, Rojo, Rosada, Negro", precio:50 , imagen: "img/B2.jpg" },
+      { nombre: "Blusa, corazon/Blanca, Rosada, Verdeturqueza, Rojo, Celeste, Palorosa", precio:50 , imagen: "img/B3.jpg" },
+
+      { nombre: "Conjunto, palazo/Rosado, Besh, Crema, Blanco, Celeste, Negro", precio:125 , imagen: "img/c1.jpg" },
+      { nombre: " Conjunto, falda/Cafe, Rosado, Celeste, Negro, Verde, Blanco", precio:80 , imagen: "img/c2.jpg" },
+      { nombre: "Conjunto, pantaloneta/Negro, Rojo, Azul, crema", precio:75 , imagen: "img/c3.jpg" },
+
+      { nombre: "Chumpa, corta/Gris, Negro, Morado, Crema, Palorosa, Verde", precio: 180, imagen: "img/ch1.jpg" },
+      { nombre: "Chumpa, sacola/ Rosado, Cafe, Azul, Mostaza, Morado", precio:130 , imagen: "img/ch2.jpg" },
+
+
+      { nombre: "Pijama de tres piezas/Celeste, Rosadopalido", precio:50, imagen: "img/pij1.jpg" },
+      { nombre: "Pijama de tres piezas/Celeste, Rosadopalido", precio:50, imagen: "img/pij2.jpg" },
+      { nombre: "Pijama 3 piezas", precio:50, imagen: "img/pij3.jpg" },
+      { nombre: "Pijama 3 piezas", precio:50, imagen: "img/pij4.jpg" },
+      { nombre: "Pijama 3 piezas", precio:50, imagen: "img/pij5.jpg" },
+      { nombre: "Pijama 3 piezas", precio:50, imagen: "img/pij6.jpg" },
+      { nombre: "Pijama 3 piezas", precio:50, imagen: "img/pij7.jpg" },
+      { nombre: "Pijama 3 piezas", precio:50, imagen: "img/pij8.jpg" },
+      { nombre: "Pijama 3 piezas", precio:50, imagen: "img/pij9.jpg" },
+    ];
+
+    function mostrarProductos(categoria, event) {
+      const contenedor = document.getElementById("productos-container");
+      contenedor.innerHTML = "";
+      contenedor.style.display = "flex";
+
+      document.querySelectorAll(".categoria-btn").forEach(btn => btn.classList.remove("activo"));
+      if (event) event.target.classList.add("activo");
+
+      let lista = categoria === "zapato" ? productosZapato : productosMujer;
+
+      lista.forEach(producto => {
+        const mensaje = `Hola! Me interesa el producto "${producto.nombre}". ¿Está disponible?`;
+        const wsp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+        const insta = `https://instagram.com/${usuarioInstagram}`;
+
+        const div = document.createElement("div");
+        div.className = "producto";
+
+        div.innerHTML = `
+          <img src="${producto.imagen}">
+          <h2>${producto.nombre}</h2>
+          <p>Q${producto.precio}</p>
+          <a class="boton-contacto" target="_blank" href="${wsp}">WhatsApp</a>
+          <a class="boton-instagram" target="_blank" href="${insta}">Instagram</a>
+        `;
+
+        contenedor.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>
